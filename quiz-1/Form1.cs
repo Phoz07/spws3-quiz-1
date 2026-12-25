@@ -17,14 +17,13 @@ namespace quiz_1
             helloBtn.Text = "sawadee";
         }
 
-        // พื้นที่วงกลม = π × r²
         private void calculateAreaBtn_Click(object sender, EventArgs e)
         {
             double radius;
             if (!double.TryParse(radiusTb.Text, out radius) || radius < 0)
             {
                 areaTb.Text = "";
-                MessageBox.Show("Please enter a valid radius", "System",
+                MessageBox.Show("กรุณากรอกค่ารัศมีให้ถูกต้อง", "System",
                     MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
@@ -33,7 +32,6 @@ namespace quiz_1
             areaTb.Text = area.ToString("F2");
         }
 
-        // คลิกกรอบรูปเพื่อเลือกรูปนักศึกษา
         private void studentPic_Click(object sender, EventArgs e)
         {
             using OpenFileDialog dlg = new OpenFileDialog();
@@ -42,7 +40,6 @@ namespace quiz_1
                 studentPic.ImageLocation = dlg.FileName;
         }
 
-        // ยังไม่มีรูป: แสดงข้อความ placeholder ในกรอบ
         private void studentPic_Paint(object sender, PaintEventArgs e)
         {
             if (studentPic.Image == null)
